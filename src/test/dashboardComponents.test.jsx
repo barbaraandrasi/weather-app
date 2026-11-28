@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { CitySearchDialog } from '../components/CitySearchDialog.jsx'
 import { CurrentConditions } from '../components/CurrentConditions.jsx'
 import { ForecastList } from '../components/ForecastList.jsx'
 import { TemperatureChart } from '../components/TemperatureChart.jsx'
@@ -22,5 +23,14 @@ describe('dashboard empty state', () => {
     expect(forecastMarkup).toContain('- °C / - °C')
     expect(chartMarkup).toContain('temperature-chart')
     expect(chartMarkup).not.toContain('recharts')
+  })
+
+  it('prefills the city search with the selected city name', () => {
+    const markup = renderToStaticMarkup(
+      <CitySearchDialog open city={{ name: 'Nagykáta' }} onClose={() => {}} onSelect={() => {}} />,
+    )
+
+    expect(markup).toContain('value="Nagykáta"')
+    expect(markup).toContain('aria-label="Keresés törlése"')
   })
 })

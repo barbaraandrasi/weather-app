@@ -53,7 +53,7 @@ export default function App() {
         <TemperatureChart days={weather.data?.days} />
       </div>
       <ApplicantFooter />
-      <CitySearchDialog open={dialogOpen} onClose={closeDialog} onSelect={chooseCity} />
+      <CitySearchDialog open={dialogOpen} onClose={closeDialog} onSelect={chooseCity} city={city} />
     </main>
   )
 }

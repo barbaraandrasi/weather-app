@@ -5,15 +5,18 @@ function cityContext(city) {
   return [city.admin1, city.country].filter(Boolean).join(', ')
 }
 
-export function CitySearchDialog({ open, onClose, onSelect }) {
+export function CitySearchDialog({ open, onClose, onSelect, city }) {
   const inputRef = useRef(null)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(city?.name ?? '')
   const [results, setResults] = useState([])
   const [status, setStatus] = useState('idle')
 
   useEffect(() => {
     if (open) inputRef.current?.focus()
   }, [open])
+  useEffect(() => {
+    if (open) setQuery(city?.name ?? '')
+  }, [open, city?.name])
   useEffect(() => {
     if (!open || query.trim().length < 2) {
       setResults([])
@@ -62,14 +65,29 @@ export function CitySearchDialog({ open, onClose, onSelect }) {
           </button>
         </div>
         <label htmlFor="city-search">Keress várost</label>
-        <input
-          id="city-search"
-          ref={inputRef}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Például: Nagykáta"
-          autoComplete="off"
-        />
+        <div className="city-search-field">
+          <input
+            id="city-search"
+            ref={inputRef}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Például: Nagykáta"
+            autoComplete="off"
+          />
+          {query && (
+            <button
+              type="button"
+              className="clear-search-button"
+              aria-label="Keresés törlése"
+              onClick={() => {
+                setQuery('')
+                inputRef.current?.focus()
+              }}
+            >
+              ×
+            </button>
+          )}
+        </div>
         {query.trim().length > 0 && query.trim().length < 2 && (
           <p className="dialog-note">Írj be legalább két karaktert.</p>
         )}

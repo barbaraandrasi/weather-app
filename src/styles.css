@@ -157,6 +157,25 @@ button {
 .temperature-chart-inner {
   height: 260px;
 }
+.temperature-tooltip {
+  display: grid;
+  gap: 3px;
+  max-width: 220px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  background: rgba(27, 79, 120, 0.92);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.25;
+  pointer-events: none;
+}
+.temperature-tooltip strong {
+  font-weight: 600;
+}
+.temperature-tooltip span {
+  white-space: nowrap;
+}
 footer {
   margin-top: auto;
   padding-top: 20px;
@@ -216,6 +235,38 @@ footer {
   padding: 12px;
   color: #163c5b;
   outline-color: #378acb;
+}
+.city-search-field {
+  position: relative;
+}
+.city-search-field input {
+  padding-right: 42px;
+}
+.clear-search-button {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  transform: translateY(-50%);
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #477393;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.clear-search-button:hover,
+.clear-search-button:focus-visible {
+  background: #edf7ff;
+  color: #1b4f78;
+}
+.clear-search-button:focus-visible {
+  outline: 2px solid #378acb;
+  outline-offset: 1px;
 }
 .dialog-note {
   margin: 14px 0;

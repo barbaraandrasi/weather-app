@@ -1,4 +1,16 @@
-import { Line, LineChart, ResponsiveContainer } from 'recharts'
+import { Line, LineChart, ResponsiveContainer, Tooltip } from 'recharts'
+
+function TemperatureTooltip({ active, payload }) {
+  if (!active || !payload?.length) return null
+
+  const day = payload[0].payload
+  return (
+    <div className="temperature-tooltip">
+      <strong>{day.weekday}</strong>
+      <span>Legmagasabb hőmérséklet: {day.max} °C</span>
+    </div>
+  )
+}
 
 export function TemperatureChart({ days }) {
   return (
@@ -15,6 +27,12 @@ export function TemperatureChart({ days }) {
                 dot={false}
                 activeDot={false}
                 isAnimationActive={false}
+              />
+              <Tooltip
+                content={<TemperatureTooltip />}
+                cursor={false}
+                isAnimationActive={false}
+                offset={8}
               />
             </LineChart>
           </ResponsiveContainer>
