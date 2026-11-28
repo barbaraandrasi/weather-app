@@ -163,6 +163,9 @@ button {
       transparent 66.2%
     );
 }
+.temperature-chart-inner {
+  height: 260px;
+}
 footer {
   margin-top: auto;
   padding-top: 20px;
@@ -258,7 +261,7 @@ footer {
 
 @media (max-width: 767px) {
   .weather-app {
-    padding: 26px 48px 24px;
+    padding: 26px 40px 20px;
   }
   .city-selector {
     padding: 8px 0;
@@ -266,8 +269,8 @@ footer {
   .weather-grid {
     display: flex;
     flex-direction: column;
-    gap: 38px;
-    padding: 48px 0 42px;
+    gap: 0;
+    padding: 18px 0 28px;
   }
   .overview,
   .forecast,
@@ -277,11 +280,26 @@ footer {
   .current-conditions {
     min-height: auto;
   }
+  .current-temperature {
+    font-size: 40px;
+    margin-top: 16px !important;
+  }
+  .current-description {
+    margin-top: 8px !important;
+    font-size: 14px;
+  }
+  .forecast-title {
+    margin-bottom: 12px;
+  }
+  .forecast {
+    margin-top: clamp(36px, 8vh, 68px);
+  }
   .forecast li {
-    grid-template-columns: minmax(0, 1fr) max-content;
-    grid-template-areas: 'day icon' 'precipitation temperature';
-    gap: 10px 7px;
-    font-size: 20px;
+    grid-template-columns: minmax(0, 1fr) 18px 42px max-content;
+    grid-template-areas: 'day icon precipitation temperature';
+    gap: 0 8px;
+    min-height: 42px;
+    font-size: 16px;
   }
   .forecast li strong { grid-area: day; min-width: 0; }
   .forecast li > .weather-icon, .forecast li > .weather-icon-slot { grid-area: icon; }
@@ -289,14 +307,23 @@ footer {
   .forecast-measurements .precipitation { grid-area: precipitation; }
   .forecast-measurements > span:last-child { grid-area: temperature; text-align: right; }
   .forecast .weather-icon {
-    width: 26px;
-    height: 26px;
+    width: 16px;
+    height: 16px;
+  }
+  .weather-icon-slot {
+    width: 16px;
+    height: 16px;
   }
   .temperature-chart {
-    min-height: 250px;
-    padding-left: 2px;
+    margin-top: clamp(12px, 2vh, 20px);
+    min-height: 146px;
+    padding: 7px 7px 0;
+  }
+  .temperature-chart-inner {
+    height: 135px;
   }
   footer {
+    padding-top: 18px;
     text-align: center;
   }
 }
