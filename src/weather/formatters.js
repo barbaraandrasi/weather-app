@@ -7,3 +7,11 @@ export function hungarianWeekday(isoDate) {
 export function roundedTemperature(value) {
   return Math.round(value)
 }
+
+export function upcomingHungarianWeekdays(startDate = new Date()) {
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(startDate)
+    date.setDate(date.getDate() + index)
+    return weekdays[date.getDay()]
+  })
+}

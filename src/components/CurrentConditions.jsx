@@ -1,6 +1,10 @@
-import { WeatherIcon } from './WeatherIcon.jsx'
+import { CitySelector } from './CitySelector.jsx'
 
-export function CurrentConditions({ weather }) {
-  if (!weather) return <section className="current-conditions no-city"><WeatherIcon group="sun" label="Napos idő" /><p>Válassz egy várost</p></section>
-  return <section className="current-conditions" aria-label={`Jelenlegi időjárás: ${weather.cityName}`}><WeatherIcon group={weather.current.icon} /><div><p className="eyebrow">Most</p><p className="current-temperature">{weather.current.temperature} °C</p></div></section>
+export function CurrentConditions({ weather, city, onOpen, buttonRef }) {
+  const current = weather?.current
+  return <section className={`current-conditions${current ? '' : ' no-city'}`} aria-label={weather ? `Jelenlegi időjárás: ${weather.cityName}` : 'Jelenlegi időjárás'}>
+    <CitySelector city={city} onOpen={onOpen} buttonRef={buttonRef} />
+    <p className="current-temperature">{current ? `${current.temperature} °C` : '- °C'}</p>
+    {current && <p className="current-description">{current.description}</p>}
+  </section>
 }
