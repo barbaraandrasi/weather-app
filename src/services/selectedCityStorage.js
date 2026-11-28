@@ -11,6 +11,8 @@ export function loadSelectedCity(storage = window.localStorage) {
 }
 
 export function saveSelectedCity(city, storage = window.localStorage) {
-  const selectedCity = Object.fromEntries(cityKeys.filter((key) => city[key] !== undefined).map((key) => [key, city[key]]))
+  const selectedCity = Object.fromEntries(
+    cityKeys.filter((key) => city[key] !== undefined).map((key) => [key, city[key]]),
+  )
   storage.setItem(storageKey, JSON.stringify(selectedCity))
 }

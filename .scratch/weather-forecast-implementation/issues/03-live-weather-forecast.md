@@ -11,4 +11,3 @@
 - [ ] Weather codes resolve to the agreed local SVG icon groups, including a sun icon for the No-city State.
 - [ ] Loading, error, retry, and prior-successful-data behavior uses compact Hungarian messaging.
 - [ ] Focused Vitest coverage verifies the Weather View Model's externally observable transformation and icon/weekday outcomes.
-

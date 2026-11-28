@@ -9,4 +9,3 @@
 - [ ] The first launch renders the No-city State with no invented temperatures, forecast values, or chart data.
 - [ ] The desktop and mobile shells use the agreed gradient, Inter/white visual baseline, responsive layout, and editable footer label.
 - [ ] The project runs through Vite and has ESLint/Vitest baseline commands available.
-

@@ -6,12 +6,19 @@ describe('Selected City storage', () => {
     const storage = new Map()
     const browserStorage = {
       getItem: (key) => storage.get(key) ?? null,
-      setItem: (key, value) => storage.set(key, value)
+      setItem: (key, value) => storage.set(key, value),
     }
 
     saveSelectedCity(
-      { id: 1, name: 'Nagykáta', latitude: 47.415, longitude: 19.744, country: 'Magyarország', weather: 'never stored' },
-      browserStorage
+      {
+        id: 1,
+        name: 'Nagykáta',
+        latitude: 47.415,
+        longitude: 19.744,
+        country: 'Magyarország',
+        weather: 'never stored',
+      },
+      browserStorage,
     )
 
     expect(loadSelectedCity(browserStorage)).toEqual({
@@ -19,7 +26,7 @@ describe('Selected City storage', () => {
       name: 'Nagykáta',
       latitude: 47.415,
       longitude: 19.744,
-      country: 'Magyarország'
+      country: 'Magyarország',
     })
   })
 })

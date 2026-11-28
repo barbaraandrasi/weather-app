@@ -8,7 +8,7 @@ export default [
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       globals: { ...globals.browser },
-      parserOptions: { ecmaFeatures: { jsx: true } }
-    }
-  }
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+  },
 ]

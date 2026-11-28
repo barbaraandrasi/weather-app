@@ -113,10 +113,7 @@ button {
 }
 .forecast li {
   display: grid;
-  grid-template-columns: minmax(92px, 1fr) 38px minmax(62px, 0.8fr) minmax(
-      110px,
-      1fr
-    );
+  grid-template-columns: minmax(92px, 1fr) 38px minmax(62px, 0.8fr) minmax(110px, 1fr);
   gap: 13px;
   align-items: center;
   min-height: 52px;
@@ -124,8 +121,12 @@ button {
   font-weight: 400;
   line-height: 1;
 }
-.forecast strong { font-weight: 400; }
-.forecast-measurements { display: contents; }
+.forecast strong {
+  font-weight: 400;
+}
+.forecast-measurements {
+  display: contents;
+}
 .forecast .weather-icon {
   width: 30px;
   height: 30px;
@@ -150,18 +151,8 @@ button {
   min-height: 280px;
   overflow: hidden;
   background-image:
-    linear-gradient(
-      to bottom,
-      transparent 32.8%,
-      rgba(255, 255, 255, 0.6) 33%,
-      transparent 33.2%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 65.8%,
-      rgba(255, 255, 255, 0.6) 66%,
-      transparent 66.2%
-    );
+    linear-gradient(to bottom, transparent 32.8%, rgba(255, 255, 255, 0.6) 33%, transparent 33.2%),
+    linear-gradient(to bottom, transparent 65.8%, rgba(255, 255, 255, 0.6) 66%, transparent 66.2%);
 }
 .temperature-chart-inner {
   height: 260px;
@@ -301,11 +292,24 @@ footer {
     min-height: 42px;
     font-size: 16px;
   }
-  .forecast li strong { grid-area: day; min-width: 0; }
-  .forecast li > .weather-icon, .forecast li > .weather-icon-slot { grid-area: icon; }
-  .forecast-measurements { display: contents; }
-  .forecast-measurements .precipitation { grid-area: precipitation; }
-  .forecast-measurements > span:last-child { grid-area: temperature; text-align: right; }
+  .forecast li strong {
+    grid-area: day;
+    min-width: 0;
+  }
+  .forecast li > .weather-icon,
+  .forecast li > .weather-icon-slot {
+    grid-area: icon;
+  }
+  .forecast-measurements {
+    display: contents;
+  }
+  .forecast-measurements .precipitation {
+    grid-area: precipitation;
+  }
+  .forecast-measurements > span:last-child {
+    grid-area: temperature;
+    text-align: right;
+  }
   .forecast .weather-icon {
     width: 16px;
     height: 16px;

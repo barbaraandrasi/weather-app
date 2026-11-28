@@ -10,4 +10,3 @@
 - [ ] Searches of two or more characters show selectable Hungarian city results with adequate regional/country context.
 - [ ] Choosing a result updates the visible City Selector and persists only the Selected City's display identity and coordinates.
 - [ ] Reloading restores the Selected City without persisting weather readings.
-

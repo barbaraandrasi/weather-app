@@ -1,3 +1,3 @@
 export function ApplicantFooter() {
-  return <footer>Andrási Barbara</footer>;
+  return <footer>Andrási Barbara</footer>
 }

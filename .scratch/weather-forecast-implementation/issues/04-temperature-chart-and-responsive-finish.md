@@ -10,4 +10,3 @@
 - [ ] Forecast rows remain the chart's textual equivalent for screen-reader users.
 - [ ] The wide composition is used from 768px upward and the mobile content stacks below that breakpoint.
 - [ ] City Selector hover and keyboard-focus outlines, dialog behavior, and screen layouts remain accessible after the responsive finish.
-

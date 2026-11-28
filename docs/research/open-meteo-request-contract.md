@@ -36,16 +36,16 @@ GET https://api.open-meteo.com/v1/forecast
 
 ## View-model mapping
 
-| UI need | Response field |
-| --- | --- |
-| Current temperature | `current.temperature_2m` |
-| Current condition icon | `current.weather_code` |
-| City-local timezone | `timezone` |
-| Weekday/date | `daily.time[index]` |
-| Forecast condition icon | `daily.weather_code[index]` |
-| Precipitation probability | `daily.precipitation_probability_max[index]` |
-| Minimum temperature | `daily.temperature_2m_min[index]` |
-| Maximum temperature / chart line | `daily.temperature_2m_max[index]` |
+| UI need                          | Response field                               |
+| -------------------------------- | -------------------------------------------- |
+| Current temperature              | `current.temperature_2m`                     |
+| Current condition icon           | `current.weather_code`                       |
+| City-local timezone              | `timezone`                                   |
+| Weekday/date                     | `daily.time[index]`                          |
+| Forecast condition icon          | `daily.weather_code[index]`                  |
+| Precipitation probability        | `daily.precipitation_probability_max[index]` |
+| Minimum temperature              | `daily.temperature_2m_min[index]`            |
+| Maximum temperature / chart line | `daily.temperature_2m_max[index]`            |
 
 Every `daily` field is an index-aligned array with the corresponding `daily.time` entry. The Forecast API documents `current` and `daily` response objects, including `weather_code`, daily maximum/minimum temperatures, and maximum precipitation probability. [Open-Meteo Forecast API](https://open-meteo.com/en/docs)
 
