@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ApplicantFooter } from './components/ApplicantFooter.jsx'
 import { CitySearchDialog } from './components/CitySearchDialog.jsx'
-import { CitySelector } from './components/CitySelector.jsx'
 import { CurrentConditions } from './components/CurrentConditions.jsx'
 import { ForecastList } from './components/ForecastList.jsx'
 import { TemperatureChart } from './components/TemperatureChart.jsx'

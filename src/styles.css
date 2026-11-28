@@ -2,6 +2,7 @@
 
 :root {
   font-family: Inter, system-ui, sans-serif;
+  font-weight: 400;
   color: #fff;
   background: #7cb9e8;
   font-synthesis: none;
@@ -22,7 +23,7 @@ button {
 }
 .weather-app {
   min-height: 100vh;
-  padding: 44px clamp(28px, 7vw, 110px) 30px;
+  padding: 44px clamp(48px, 12vw, 180px) 30px;
   background: linear-gradient(135deg, #7cb9e8 0%, #a3d4fa 100%);
   display: flex;
   flex-direction: column;
@@ -33,7 +34,9 @@ button {
   background: transparent;
   color: inherit;
   padding: 10px 0;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
 }
 .city-selector:focus-visible {
   outline: 2px solid currentColor;
@@ -62,15 +65,16 @@ button {
   margin: 0;
 }
 .current-temperature {
-  font-size: clamp(3.4rem, 7vw, 6rem);
-  font-weight: 700;
+  font-size: 48px;
+  font-weight: 400;
   line-height: 1;
   margin-top: 24px !important;
 }
 .current-description {
   margin-top: 12px !important;
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
 }
 .request-message {
   max-width: 300px;
@@ -87,12 +91,20 @@ button {
   background: #fff;
   font-weight: 700;
 }
+.forecast,
+.temperature-chart {
+  width: 100%;
+  max-width: 100%;
+  justify-self: stretch;
+}
 .forecast {
   grid-area: forecast;
 }
-.forecast h2 {
+.forecast-title {
   margin: 0 0 18px;
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
 }
 .forecast ul {
   list-style: none;
@@ -108,8 +120,12 @@ button {
   gap: 13px;
   align-items: center;
   min-height: 52px;
-  font-size: 0.95rem;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
 }
+.forecast strong { font-weight: 400; }
+.forecast-measurements { display: contents; }
 .forecast .weather-icon {
   width: 30px;
   height: 30px;
@@ -128,7 +144,7 @@ button {
 }
 .temperature-chart {
   grid-area: chart;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 18px;
   padding: 9px 9px 0;
   min-height: 280px;
@@ -151,7 +167,9 @@ footer {
   margin-top: auto;
   padding-top: 20px;
   opacity: 0.9;
-  font-size: 0.95rem;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
 }
 .dialog-backdrop {
   position: fixed;
@@ -240,7 +258,7 @@ footer {
 
 @media (max-width: 767px) {
   .weather-app {
-    padding: 26px 22px 24px;
+    padding: 26px 48px 24px;
   }
   .city-selector {
     padding: 8px 0;
@@ -260,10 +278,16 @@ footer {
     min-height: auto;
   }
   .forecast li {
-    grid-template-columns: minmax(78px, 1fr) 31px 61px minmax(91px, 1fr);
-    gap: 7px;
-    font-size: 0.84rem;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: 'day icon' 'precipitation temperature';
+    gap: 10px 7px;
+    font-size: 20px;
   }
+  .forecast li strong { grid-area: day; min-width: 0; }
+  .forecast li > .weather-icon, .forecast li > .weather-icon-slot { grid-area: icon; }
+  .forecast-measurements { display: contents; }
+  .forecast-measurements .precipitation { grid-area: precipitation; }
+  .forecast-measurements > span:last-child { grid-area: temperature; text-align: right; }
   .forecast .weather-icon {
     width: 26px;
     height: 26px;
