@@ -28,7 +28,7 @@ npm run build
 
 ## Működés
 
-Első indításkor az alkalmazás a **No-city State** állapotot mutatja, és megnyitja a városkeresőt. Legalább két karakter beírása után a kereső az Open-Meteo találatait jeleníti meg magyar nyelven. A választott **Selected City** neve és koordinátái a böngésző localStorage tárában maradnak meg; időjárási adatok nem kerülnek tárolásra.
+Első indításkor az alkalmazás a **No-city State** állapotot mutatja, helykitöltőkkel az adatok helyén. A 'Válassz egy várost'-ra kattintva, legalább két karakter beírása után a kereső az Open-Meteo találatait jeleníti meg magyar nyelven. A választott **Selected City** neve és koordinátái a böngésző localStorage tárában maradnak meg; időjárási adatok nem kerülnek tárolásra.
 
 A kiválasztott városhoz minden indításkor friss előrejelzés érkezik. A napi adatok a válaszban megadott **Local Weather Timezone** szerint jelennek meg.
 
