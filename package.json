@@ -13,17 +13,17 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "recharts": "latest",
-    "vite": "latest"
+    "recharts": "latest"
   },
   "devDependencies": {
     "@eslint/js": "latest",
+    "@vitejs/plugin-react": "latest",
     "eslint": "latest",
     "globals": "latest",
     "prettier": "^3.10.1",
+    "vite": "latest",
     "vitest": "latest"
   }
 }

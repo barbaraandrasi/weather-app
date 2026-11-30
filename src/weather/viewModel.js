@@ -11,17 +11,16 @@ const currentDescriptions = {
 }
 
 export function createWeatherViewModel(city, response) {
+  const icon = weatherIconGroup(response.current.weather_code)
+
   return {
     cityName: city.name,
     timezone: response.timezone,
-    current: (() => {
-      const icon = weatherIconGroup(response.current.weather_code)
-      return {
-        temperature: roundedTemperature(response.current.temperature_2m),
-        icon,
-        description: currentDescriptions[icon],
-      }
-    })(),
+    current: {
+      temperature: roundedTemperature(response.current.temperature_2m),
+      icon,
+      description: currentDescriptions[icon],
+    },
     days: response.daily.time.map((date, index) => ({
       date,
       weekday: hungarianWeekday(date),

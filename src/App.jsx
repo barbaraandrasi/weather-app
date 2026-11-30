@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { ApplicantFooter } from './components/ApplicantFooter.jsx'
 import { CitySearchDialog } from './components/CitySearchDialog.jsx'
 import { CurrentConditions } from './components/CurrentConditions.jsx'
 import { ForecastList } from './components/ForecastList.jsx'
@@ -52,7 +51,7 @@ export default function App() {
         <ForecastList days={weather.data?.days} />
         <TemperatureChart days={weather.data?.days} />
       </div>
-      <ApplicantFooter />
+      <footer>Andrási Barbara</footer>
       <CitySearchDialog open={dialogOpen} onClose={closeDialog} onSelect={chooseCity} city={city} />
     </main>
   )

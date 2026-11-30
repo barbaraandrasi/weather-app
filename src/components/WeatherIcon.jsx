@@ -32,14 +32,12 @@ const paths = {
   ),
 }
 
-export function WeatherIcon({ group = 'sun', label }) {
+export function WeatherIcon({ group = 'sun' }) {
   return (
     <svg
       className="weather-icon"
       viewBox="0 0 64 64"
-      role={label ? 'img' : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
+      aria-hidden="true"
       fill="currentColor"
     >
       {paths[group] ?? paths.cloudy}
